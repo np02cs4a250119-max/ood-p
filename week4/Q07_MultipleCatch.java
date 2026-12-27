@@ -1,0 +1,19 @@
+package workshop4;
+
+public class Q07_MultipleCatch {
+    public static void main(String[] args) {
+        String[] inputs = {"5", "0", "abc"};
+        for (String input : inputs) {
+            try {
+                int n = Integer.parseInt(input);
+                System.out.println("100 / " + n + " = " + (100 / n));
+            } catch (NumberFormatException e) {
+                System.out.println("Not a number: " + input);
+            } catch (ArithmeticException e) {
+                System.out.println("Division by zero");
+            } catch (Exception e) { // general catch must come last
+                System.out.println("Other problem: " + e);
+            }
+        }
+    }
+}
